@@ -1,65 +1,174 @@
-import Image from "next/image";
+"use client";
+
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Container,
+  Grid,
+  Typography,
+  AppBar,
+  Toolbar,
+} from "@mui/material";
+
+import SchoolIcon from "@mui/icons-material/School";
+import SmartToyIcon from "@mui/icons-material/SmartToy";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb" }}>
+      {/* NAVIGATION BAR */}
+      <AppBar position="sticky" elevation={2} sx={{ bgcolor: "#111827" }}>
+        <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Typography>🚀 AI LMS</Typography>
+
+          <Box sx={{ display: "flex", gap: 2 }}>
+            <Button color="inherit" component={Link} href="/">
+              Home
+            </Button>
+
+            <Button color="inherit" component={Link} href="./apps/courses">
+              Courses
+            </Button>
+
+            <Button
+              variant="contained"
+              component={Link}
+              href="./apps/dashboard"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+              Dashboard
+            </Button>
+          </Box>
+        </Toolbar>
+      </AppBar>
+
+      {/* HERO SECTION */}
+      <Container maxWidth="lg" sx={{ py: 8 }}>
+        <Box sx={{ textAlign: "center", mb: 6 }}>
+          <Typography
+            sx={{
+              animation: "fadeIn 1s ease-in-out",
+              "@keyframes fadeIn": {
+                from: { opacity: 0, transform: "translateY(20px)" },
+                to: { opacity: 1, transform: "translateY(0)" },
+              },
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            AI Learning Management System
+          </Typography>
+
+          <Typography
+            sx={{ color: "text.secondary", mt: 2, fontSize: "1.1rem" }}
+          >
+            Learn smarter with AI-powered courses, quizzes, and recommendations
+          </Typography>
+
+          <Box
+            sx={{ mt: 4, display: "flex", gap: 2, justifyContent: "center" }}
+          >
+            <Button
+              variant="contained"
+              size="large"
+              component={Link}
+              href="./apps/dashboard"
+              sx={{ borderRadius: 3 }}
+            >
+              Go to Dashboard
+            </Button>
+
+            <Button
+              variant="outlined"
+              size="large"
+              component={Link}
+              href="./apps/courses"
+              sx={{ borderRadius: 3 }}
+            >
+              Browse Courses
+            </Button>
+            <Button
+              variant="outlined"
+              size="large"
+              component={Link}
+              href="/mod-apps/register"
+              sx={{ borderRadius: 3 }}
+            >
+              Register
+            </Button>
+          </Box>
+        </Box>
+
+        {/* FEATURES */}
+        <Grid container spacing={4} sx={{ mt: 4 }}>
+          <Grid size={{ xs: 12, md: 4 }} sx={{ mb: 4 }}>
+            <FeatureCard
+              icon={<SchoolIcon fontSize="large" />}
+              title="Courses"
+              desc="Structured learning paths with modules, lessons, and quizzes"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          </Grid>
+
+          <Grid size={{ xs: 12, md: 4 }} sx={{ mb: 4 }}>
+            <FeatureCard
+              icon={<SmartToyIcon fontSize="large" />}
+              title="AI Tutor"
+              desc="Ask questions and get instant AI-powered explanations"
+            />
+          </Grid>
+
+          <Grid size={{ xs: 12, md: 4 }} sx={{ mb: 4 }}>
+            <FeatureCard
+              icon={<TrendingUpIcon fontSize="large" />}
+              title="Progress Tracking"
+              desc="Track your learning progress and earn certificates"
+            />
+          </Grid>
+        </Grid>
+
+        {/* FOOTER */}
+        <Box sx={{ textAlign: "center", mt: 10 }}>
+          <Typography sx={{ color: "text.secondary" }}>
+            Built with Next.js + NestJS + Prisma + AI
+          </Typography>
+        </Box>
+      </Container>
+    </Box>
+  );
+}
+
+/* FEATURE CARD */
+function FeatureCard({
+  icon,
+  title,
+  desc,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+}) {
+  return (
+    <Card
+      sx={{
+        height: "100%",
+        borderRadius: 4,
+        p: 2,
+        textAlign: "center",
+        transition: "all 0.3s ease",
+        "&:hover": {
+          transform: "translateY(-10px)",
+          boxShadow: 6,
+        },
+      }}
+    >
+      <CardContent>
+        <Box sx={{ mb: 2, color: "#6366f1" }}>{icon}</Box>
+
+        <Typography>{title}</Typography>
+
+        <Typography sx={{ color: "text.secondary", mt: 1 }}>{desc}</Typography>
+      </CardContent>
+    </Card>
   );
 }
